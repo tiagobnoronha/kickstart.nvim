@@ -1,3 +1,6 @@
+-- Only available where the Antigravity CLI is installed
+if vim.fn.executable 'agy' ~= 1 then return end
+
 local bufnr = nil
 
 local function find_win(buf)
@@ -41,9 +44,9 @@ local function toggle(cmd_args)
   end
 end
 
-vim.keymap.set('n', '<leader>ac', function() toggle() end, { desc = '[A]ntigravity toggle' })
-vim.keymap.set('n', '<leader>ar', function() toggle '--continue' end, { desc = '[A]ntigravity [R]esume last session' })
-vim.keymap.set('n', '<leader>af', function()
+vim.keymap.set('n', '<leader>ic', function() toggle() end, { desc = '[I]A: Antigravity toggle' })
+vim.keymap.set('n', '<leader>ir', function() toggle '--continue' end, { desc = '[I]A: Antigravity [R]esume last session' })
+vim.keymap.set('n', '<leader>if', function()
   local win = bufnr and vim.api.nvim_buf_is_valid(bufnr) and find_win(bufnr)
   if win then
     vim.api.nvim_set_current_win(win)
@@ -51,4 +54,4 @@ vim.keymap.set('n', '<leader>af', function()
   else
     open()
   end
-end, { desc = '[A]ntigravity [F]ocus' })
+end, { desc = '[I]A: Antigravity [F]ocus' })

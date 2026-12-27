@@ -1,6 +1,9 @@
 vim.keymap.set('v', '<leader>fs', function()
-  local start_line = vim.fn.line "'<"
-  local end_line = vim.fn.line "'>"
+  -- '< and '> are only updated after leaving visual mode, so read the live selection
+  local start_line, end_line = vim.fn.line 'v', vim.fn.line '.'
+  if start_line > end_line then
+    start_line, end_line = end_line, start_line
+  end
   local lines = vim.api.nvim_buf_get_lines(0, start_line - 1, end_line, false)
 
   if #lines == 0 then return end

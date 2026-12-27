@@ -118,6 +118,8 @@ do
   -- Don't show the mode, since it's already in the status line
   vim.o.showmode = false
   vim.o.tabstop = 2
+  vim.o.shiftwidth = 2
+  vim.o.expandtab = true
   vim.o.wrap = false
 
   -- Sync clipboard between OS and Neovim.
@@ -713,6 +715,10 @@ do
   -- Enable the following language servers
   --  Feel free to add/remove any LSPs that you want here. They will automatically be installed.
   --  See `:help lsp-config` for information about keys and how to configure
+  local php_include_paths = { '.stubs', 'vendor/' }
+  local php_stubs = vim.fn.expand '~/development/stubs/php/'
+  if vim.fn.isdirectory(php_stubs) == 1 then table.insert(php_include_paths, php_stubs) end
+
   ---@type table<string, vim.lsp.Config>
   local servers = {
     -- clangd = {},
@@ -834,7 +840,7 @@ do
             'phpunit',
           },
           environment = {
-            includePaths = { '.stubs', '/home/tbn87/development/stubs/php/', 'vendor/' },
+            includePaths = php_include_paths,
           },
         },
       },
@@ -1085,6 +1091,9 @@ do
   ---@param buf integer
   ---@param language string
   local function treesitter_try_attach(buf, language)
+    -- The buffer may be gone by the time an async parser install completes
+    if not vim.api.nvim_buf_is_valid(buf) then return end
+
     -- Check if a parser exists and load it
     if not vim.treesitter.language.add(language) then return end
     -- Enable syntax highlighting and other treesitter features
@@ -1100,7 +1109,7 @@ do
     local has_indent_query = vim.treesitter.query.get(language, 'indents') ~= nil
 
     -- Enable treesitter based indentation
-    if has_indent_query then vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()" end
+    if has_indent_query then vim.bo[buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()" end
   end
 
   local available_parsers = require('nvim-treesitter').get_available()

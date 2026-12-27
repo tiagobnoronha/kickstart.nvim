@@ -23,7 +23,9 @@ if root_dir == "" or root_dir == nil then
   root_dir = vim.fn.getcwd()
 end
 
-local project_name = vim.fn.fnamemodify(root_dir, ":p:t")
+-- Basename plus a short path hash, so same-named projects get separate workspaces
+local project_path = vim.fs.normalize(root_dir)
+local project_name = vim.fs.basename(project_path) .. "-" .. vim.fn.sha256(project_path):sub(1, 8)
 local workspace_dir = vim.fn.stdpath("data") .. "/site/java/workspace-root/" .. project_name
 
 local os_config = "config_mac"

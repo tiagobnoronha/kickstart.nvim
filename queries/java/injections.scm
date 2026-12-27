@@ -1,3 +1,5 @@
+; extends
+
 ; SQL injection for Spring Data @Query annotations
 
 ; @Query("SELECT ...")
@@ -9,11 +11,11 @@
   (#eq? @_name "Query")
   (#set! injection.language "sql"))
 
-; @Query(""" SELECT ... """)
+; @Query(""" SELECT ... """) - text blocks are string_literal nodes in the grammar
 ((annotation
   name: (identifier) @_name
   arguments: (annotation_argument_list
-    (text_block
-      (string_fragment) @injection.content)))
+    (string_literal
+      (multiline_string_fragment) @injection.content)))
   (#eq? @_name "Query")
   (#set! injection.language "sql"))
