@@ -25,9 +25,9 @@ local function open(cmd_args)
   else
     -- `vnew` (not `vsplit`) so the split gets a brand-new empty buffer
     -- instead of duplicating whatever file buffer was current, which
-    -- `termopen` would then convert into the terminal in place.
+    -- `jobstart` would then convert into the terminal in place.
     vim.cmd 'botright vnew'
-    vim.fn.termopen(cmd_args and ('agy ' .. cmd_args) or 'agy')
+    vim.fn.jobstart(cmd_args and ('agy ' .. cmd_args) or 'agy', { term = true })
     bufnr = vim.api.nvim_get_current_buf()
     vim.bo[bufnr].bufhidden = 'hide'
   end
