@@ -31,6 +31,11 @@ local workspace_dir = vim.fn.stdpath("data") .. "/site/java/workspace-root/" .. 
 local os_config = "config_mac"
 if vim.fn.has("linux") == 1 then
   os_config = "config_linux"
+  -- ARM machines (e.g. Raspberry Pi) need their own native launcher config
+  local machine = vim.uv.os_uname().machine
+  if (machine == "aarch64" or machine == "arm64") and vim.fn.isdirectory(jdtls_path .. "/config_linux_arm") == 1 then
+    os_config = "config_linux_arm"
+  end
 elseif vim.fn.has("win32") == 1 then
   os_config = "config_win"
 end

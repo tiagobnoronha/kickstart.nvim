@@ -2,7 +2,16 @@ local function gh(repo) return 'https://github.com/' .. repo end
 
 vim.pack.add { gh 'lervag/vimtex' }
 
-vim.g.vimtex_view_method = 'skim'
+-- PDF viewer: Skim on macOS, Zathura on Linux when installed, otherwise the system
+-- default (on WSL, `wslview` opens the PDF in the Windows default app)
+if vim.fn.has 'mac' == 1 then
+  vim.g.vimtex_view_method = 'skim'
+elseif vim.fn.executable 'zathura' == 1 then
+  vim.g.vimtex_view_method = 'zathura'
+else
+  vim.g.vimtex_view_method = 'general'
+  if vim.fn.has 'wsl' == 1 and vim.fn.executable 'wslview' == 1 then vim.g.vimtex_view_general_viewer = 'wslview' end
+end
 vim.g.vimtex_compiler_method = 'latexmk'
 vim.g.vimtex_mappings_enabled = 1
 
