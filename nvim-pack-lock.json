@@ -30,10 +30,6 @@
       "rev": "7d516e9293c6e3ac21830fb10a4e8674c02747c6",
       "src": "https://github.com/ellisonleao/dotenv.nvim"
     },
-    "dressing.nvim": {
-      "rev": "2d7c2db2507fa3c4956142ee607431ddb2828639",
-      "src": "https://github.com/stevearc/dressing.nvim"
-    },
     "fidget.nvim": {
       "rev": "9e0201673e08e997e7cf52afca5565c70bd117f3",
       "src": "https://github.com/j-hui/fidget.nvim"
@@ -58,14 +54,6 @@
       "rev": "87b1a3506211538f460786c23f98ec63ad9af4e5",
       "src": "https://github.com/ThePrimeagen/harpoon",
       "version": "'harpoon2'"
-    },
-    "lazydocker.nvim": {
-      "rev": "b69ff84a6223de39d34a150b980d3b9ef19549fb",
-      "src": "https://github.com/crnvl96/lazydocker.nvim"
-    },
-    "lazygit.nvim": {
-      "rev": "8557434b285217fd0e284da252638567cebb3240",
-      "src": "https://github.com/kdheepak/lazygit.nvim"
     },
     "mason-lspconfig.nvim": {
       "rev": "761d376b5fbe6b21f659432ffadc1205c660176c",
@@ -116,10 +104,6 @@
       "src": "https://github.com/nvim-treesitter/nvim-treesitter",
       "version": "'main'"
     },
-    "nvim-web-devicons": {
-      "rev": "a4ae0b8c865d28e45eb364168ec0548cc54ab82b",
-      "src": "https://github.com/nvim-tree/nvim-web-devicons"
-    },
     "oil.nvim": {
       "rev": "4111fbea7a68b1f64527f3e531f78be895b286ee",
       "src": "https://github.com/stevearc/oil.nvim"
@@ -127,6 +111,10 @@
     "plenary.nvim": {
       "rev": "74b06c6c75e4eeb3108ec01852001636d85a932b",
       "src": "https://github.com/nvim-lua/plenary.nvim"
+    },
+    "snacks.nvim": {
+      "rev": "f0b53692ffae53647b2cfd2627e8d9254994fa04",
+      "src": "https://github.com/folke/snacks.nvim"
     },
     "sshfs.nvim": {
       "rev": "817036e6f8c91d838685c569e0e3590ed5fb5472",

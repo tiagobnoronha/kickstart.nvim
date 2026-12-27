@@ -7,7 +7,10 @@ harpoon:setup()
 
 vim.keymap.set('n', '<leader>Ha', function() harpoon:list():add() end, { desc = '[H]arpoon [A]dd file' })
 vim.keymap.set('n', '<leader>Hh', function() harpoon.ui:toggle_quick_menu(harpoon:list()) end, { desc = '[H]arpoon menu' })
-vim.keymap.set('n', '<C-1>', function() harpoon:list():select(1) end, { desc = 'Harpoon file 1' })
-vim.keymap.set('n', '<C-2>', function() harpoon:list():select(2) end, { desc = 'Harpoon file 2' })
-vim.keymap.set('n', '<C-3>', function() harpoon:list():select(3) end, { desc = 'Harpoon file 3' })
-vim.keymap.set('n', '<C-4>', function() harpoon:list():select(4) end, { desc = 'Harpoon file 4' })
+
+-- <C-1>..<C-4> depend on terminal support, so <leader>1..4 do the same everywhere
+for i = 1, 4 do
+  local function select() harpoon:list():select(i) end
+  vim.keymap.set('n', '<C-' .. i .. '>', select, { desc = 'Harpoon file ' .. i })
+  vim.keymap.set('n', '<leader>' .. i, select, { desc = 'Harpoon file ' .. i })
+end

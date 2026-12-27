@@ -396,7 +396,10 @@ do
       { '<leader>jd', group = 'Java [D]ebug' },
       { '<leader>gl', group = '[G]it[L]ab' },
       { '<leader>a', group = '[A]ngular' },
-      { '<leader>l', group = '[L]aTeX' },
+      { '<leader>l', group = '[L]aTeX / Lazy' },
+      { '<leader>gd', group = '[G]it [D]iff' },
+      { '<leader>i', group = '[I]A Antigravity' },
+      { '<leader>m', group = '[M]ount SSH' },
       { '<leader>c', group = '[C]laude' },
       { 'gr', group = 'LSP Actions', mode = { 'n' } },
     },
@@ -457,6 +460,9 @@ do
   -- - sd'   - [S]urround [D]elete [']quotes
   -- - sr)'  - [S]urround [R]eplace [)] [']
   require('mini.surround').setup()
+
+  -- Auto-close brackets and quotes
+  require('mini.pairs').setup()
 
   -- Simple and easy statusline.
   --  You could remove this setup call if you don't like it,
@@ -914,8 +920,6 @@ do
     'java-test',
     'java-debug-adapter',
     'phpcbf',
-    'hadolint',
-    'texlab',
     'latexindent',
   })
 
@@ -935,7 +939,7 @@ do
   -- [[ Formatting ]]
   vim.pack.add { gh 'stevearc/conform.nvim' }
   require('conform').setup {
-    notify_on_error = false,
+    notify_on_error = true,
     format_on_save = function(bufnr)
       -- You can specify filetypes to autoformat on save here:
       local enabled_filetypes = {
@@ -1024,7 +1028,7 @@ do
     completion = {
       -- By default, you may press `<c-space>` to show the documentation.
       -- Optionally, set `auto_show = true` to show the documentation after a delay.
-      documentation = { auto_show = false, auto_show_delay_ms = 500 },
+      documentation = { auto_show = true, auto_show_delay_ms = 500 },
     },
 
     sources = {
@@ -1036,11 +1040,10 @@ do
     -- Blink.cmp includes an optional, recommended rust fuzzy matcher,
     -- which automatically downloads a prebuilt binary when enabled.
     --
-    -- By default, we use the Lua implementation instead, but you may enable
-    -- the rust implementation via `'prefer_rust_with_warning'`
+    -- Falls back to the Lua implementation, with a warning, if it is unavailable.
     --
     -- See `:help blink-cmp-config-fuzzy` for more information
-    fuzzy = { implementation = 'lua' },
+    fuzzy = { implementation = 'prefer_rust_with_warning' },
 
     -- Shows a signature help window while you type arguments for a function
     signature = { enabled = true },
@@ -1162,7 +1165,6 @@ do
   vim.pack.add {
     gh 'MunifTanjim/nui.nvim',
     gh 'nvim-neotest/nvim-nio',
-    gh 'stevearc/dressing.nvim',
   }
 
   -- Build hook for gitlab.nvim Go binary
