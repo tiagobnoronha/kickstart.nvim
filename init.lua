@@ -920,10 +920,13 @@ do
     'java-test',
     'java-debug-adapter',
     'phpcbf',
-    'latexindent',
   })
+  -- Mason has no latexindent build for ARM Linux; setup.sh --with-latex installs it with apt there
+  local machine = vim.uv.os_uname().machine
+  if not (vim.fn.has 'linux' == 1 and (machine == 'aarch64' or machine == 'arm64')) then table.insert(ensure_installed, 'latexindent') end
 
-  require('mason-tool-installer').setup { ensure_installed = ensure_installed }
+  require('mason-tool-installer').setup { ensure_installed = ensure_installed, run_on_start = not vim.g.setup_sync }
+  vim.g.mason_ensure_installed = ensure_installed -- read by setup.sh to verify the installation
 
   for name, server in pairs(servers) do
     vim.lsp.config(name, server)
@@ -1090,7 +1093,9 @@ do
     'sql',
     'latex',
   }
-  require('nvim-treesitter').install(parsers)
+  local parser_install = require('nvim-treesitter').install(parsers)
+  -- setup.sh runs headless and must not quit before the parsers are ready
+  if vim.g.setup_sync then parser_install:wait(15 * 60 * 1000) end
 
   ---@param buf integer
   ---@param language string
